@@ -415,3 +415,12 @@ html.gsap .steps::before{background:#26262a}
   .marquee{padding:12px 0}
   .foot-big{font-size:17vw;padding-top:40px}
 }
+
+/* ---------- card com prévia ao vivo ---------- */
+.mock-live{display:flex;flex-direction:column;background:#111113}
+.live-bar{display:flex;align-items:center;gap:6px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:10px;color:var(--muted);flex:none}
+.live-bar i{width:7px;height:7px;border-radius:50%;background:#2c2c31}
+.live-bar span{margin-left:8px;padding:2px 10px;border-radius:10px;background:#1c1c1f;flex:1;max-width:60%}
+.live-bar em{margin-left:auto;font-style:normal;color:#3ecf7a}
+.live-frame{position:relative;flex:1;overflow:hidden;background:#fff}
+.live-frame iframe{position:absolute;top:0;left:0;width:1440px;height:900px;border:0;transform-origin:0 0;transform:scale(var(--s,.3));pointer-events:none}

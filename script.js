@@ -528,3 +528,11 @@ function cinema() {
 
   addEventListener('load', () => ScrollTrigger.refresh());
 }
+
+// Prévia ao vivo: encaixa o site (1440px) na largura do card
+function fitLivePreviews() {
+  document.querySelectorAll('.live-frame').forEach((f) => f.style.setProperty('--s', f.clientWidth / 1440));
+}
+fitLivePreviews();
+addEventListener('resize', fitLivePreviews);
+if (window.ResizeObserver) document.querySelectorAll('.live-frame').forEach((f) => new ResizeObserver(fitLivePreviews).observe(f));
