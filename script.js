@@ -463,7 +463,7 @@ function cinema() {
   /* =====================================================
      CURSOR + BOTÕES MAGNÉTICOS
      ===================================================== */
-  if (finePointer) {
+  if (false) { // cursor personalizado desativado
     document.documentElement.classList.add('has-cursor');
     const dot = $('.cursor'), ring = $('.cursor-ring'), ringTxt = $('span', ring);
     const dx = gsap.quickTo(dot, 'x', { duration: .1 }), dy = gsap.quickTo(dot, 'y', { duration: .1 });
