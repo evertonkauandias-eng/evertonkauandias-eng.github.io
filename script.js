@@ -536,3 +536,10 @@ function fitLivePreviews() {
 fitLivePreviews();
 addEventListener('resize', fitLivePreviews);
 if (window.ResizeObserver) document.querySelectorAll('.live-frame').forEach((f) => new ResizeObserver(fitLivePreviews).observe(f));
+
+// Botão "voltar ao topo" aparece depois do primeiro bloco
+const toTop = document.querySelector('.to-top');
+if (toTop) {
+  const upd = () => toTop.classList.toggle('show', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', upd, { passive: true }); upd();
+}
