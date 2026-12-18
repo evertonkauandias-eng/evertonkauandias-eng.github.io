@@ -148,7 +148,7 @@ function drawName(t) {
    5. Retrato em meio-tom (halftone) interativo
    --------------------------------------------------------- */
 const photo = $('#photo'), ht = $('#halftone');
-let htDots = [], htCtx = null, htW = 0, htH = 0, htP = 0, htStep = 5;
+let htDots = [], htCtx = null, htW = 0, htH = 0, htP = 0, htStep = 5, htFade = 1;
 function buildHalftone() {
   const box = ht.getBoundingClientRect();
   if (!box.width) return;
@@ -179,24 +179,32 @@ function buildHalftone() {
       const r = Math.pow(c, .8) * step * .64 * a;
       if (r < .35) continue;
       const fade = Math.min(1, (htH - y) / (htH * .16));
-      htDots.push({ bx: x, by: y, ox: 0, oy: 0, vx: 0, vy: 0, glow: 0, r, dist: Math.hypot(x - cx, y - cy) / maxD, rim: x < htW * .3 && c > .35, fade });
+      htDots.push({ dpx: Math.hypot(x - htW * .5, y - htH * .3), bx: x, by: y, ox: 0, oy: 0, vx: 0, vy: 0, glow: 0, r, dist: Math.hypot(x - cx, y - cy) / maxD, rim: x < htW * .3 && c > .35, fade });
     }
   }
 }
-function drawHalftone() {
+function drawHalftone(t = performance.now()) {
   if (!htCtx) return false;
+  // onda de luz que sai do rosto a cada 4,2 s
+  const P = 4200, maxR = Math.hypot(htW, htH) * .8;
+  const ringR = ((t % P) / P) * maxR, band = htStep * 4.5;
   htCtx.clearRect(0, 0, htW, htH);
   const b = ht.getBoundingClientRect();
   const lx = ptr.x - b.left, ly = ptr.y - b.top;
   const R = htW < 480 ? 55 : 72;
-  let busy = htP < 1.5;
+  let busy = true;
   for (const dot of htDots) {
     const k = Math.min(1, Math.max(0, (htP - dot.dist * .9) * 4));
     if (k <= 0) continue;
     if (htP >= 1.5 && push(dot, lx, ly, R, htStep * 1.3)) busy = true;
-    htCtx.globalAlpha = dot.fade;
-    htCtx.fillStyle = dot.rim || dot.glow > .3 ? ACC : TEXT;
-    htCtx.beginPath(); htCtx.arc(dot.bx + dot.ox, dot.by + dot.oy, dot.r * k * (1 + dot.glow * .35), 0, 6.283); htCtx.fill();
+    const wv = htP >= 1.5 ? Math.max(0, 1 - Math.abs(dot.dpx - ringR) / band) : 0;
+    const moved = Math.min(1, (Math.abs(dot.ox) + Math.abs(dot.oy)) / 5);
+    const fx = Math.max(wv, dot.glow, moved);
+    const a = Math.max(htFade * dot.fade, fx * .95 * dot.fade);
+    if (a < .02) continue;
+    htCtx.globalAlpha = a;
+    htCtx.fillStyle = fx > .15 ? ACC : TEXT;
+    htCtx.beginPath(); htCtx.arc(dot.bx + dot.ox, dot.by + dot.oy, (dot.r + wv * htStep * .15) * k * (1 + dot.glow * .35), 0, 6.283); htCtx.fill();
   }
   htCtx.globalAlpha = 1;
   return busy;
@@ -204,21 +212,28 @@ function drawHalftone() {
 function initHalftone(animate) {
   buildHalftone();
   if (!htDots.length) return;
-  if (!animate || reduce || !hasGSAP) { htP = 1.5; wakeHero(); return; }
-  htP = 0;
-  gsap.to({ v: 0 }, { v: 1.5, duration: 2.4, ease: 'power2.out', delay: .3, onUpdate() { htP = this.targets()[0].v; wakeHero(); } });
+  if (!animate || reduce || !hasGSAP) { htP = 1.5; htFade = 0; photo.style.opacity = ''; photo.classList.add('shown'); wakeHero(); return; }
+  htP = 0; htFade = 1;
+  // os pontos montam a foto e depois se dissolvem na foto real
+  gsap.to({ v: 0 }, { v: 1.5, duration: 2.4, ease: 'power2.out', delay: .3, onUpdate() { htP = this.targets()[0].v; wakeHero(); },
+    onComplete() {
+      photo.classList.add('shown');
+      gsap.to({ f: 1 }, { f: 0, duration: 1.4, ease: 'power2.inOut', onUpdate() { htFade = this.targets()[0].f; } });
+    } });
 }
 
 /* ---------------------------------------------------------
    Laço único do hero: só desenha quando algo se mexe
    --------------------------------------------------------- */
-let heroRAF = 0, heroVisible = true, htBusy = true;
+let heroRAF = 0, heroVisible = true, htBusy = true, heroFrame = 0;
 function heroLoop(t) {
   heroRAF = 0;
   if (!heroVisible) return;
   if (!nameStart) nameStart = t;
   const a = nameCtx ? drawName(t) : false;
-  const b = (htBusy || ptr.on) ? (htBusy = drawHalftone()) : false;
+  // no celular a foto é redesenhada a 30 quadros por segundo para poupar bateria
+  heroFrame++;
+  const b = (isDesktop || heroFrame % 2 === 0) ? drawHalftone(t) : true;
   if (a || b || (ptr.on && performance.now() - ptr.t < 1500)) heroRAF = requestAnimationFrame(heroLoop);
 }
 function wakeHero() { htBusy = true; if (!heroRAF && heroVisible) heroRAF = requestAnimationFrame(heroLoop); }

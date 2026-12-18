@@ -300,7 +300,8 @@ html.lenis,html.lenis body{scroll-behavior:auto!important}
 html.lenis body{height:auto}
 .hero-name canvas,#halftone{touch-action:pan-y}
 /* foto mais reconhecível: a foto real aparece de leve por baixo dos pontos */
-.portrait img{opacity:.16;filter:grayscale(1) contrast(1.15) brightness(1.1);transition:opacity 1.2s ease 1.8s}
+.portrait img{opacity:.12;filter:grayscale(1) contrast(1.08) brightness(.95);transition:opacity 1.4s ease}
+.portrait img.shown{opacity:.9}
 .portrait canvas{z-index:1}
 .portrait::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:linear-gradient(transparent,var(--ink));z-index:2;pointer-events:none}
 /* títulos divididos */
@@ -348,3 +349,4 @@ html.lenis body{height:auto}
   .proj-media{box-shadow:none}
   body::before{display:none}
 }
+
