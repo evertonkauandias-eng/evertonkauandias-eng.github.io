@@ -7,6 +7,7 @@ const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 // animações sempre ligadas (pedido do Everton)
 const reduce = false;
 const hasGSAP = !!(window.gsap && window.ScrollTrigger);
+const isDesktop = innerWidth > 1000 && matchMedia('(pointer: fine)').matches;
 if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 const ACC = '#00c2ff', TEXT = '#eef1f4';
 
@@ -89,7 +90,7 @@ function fitText(el) {
 function buildName() {
   fitText(fallback);
   const box = fallback.getBoundingClientRect();
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, isDesktop ? 2 : 1.5);
   const W = Math.round(box.width), H = Math.round(box.height);
   nameCanvas.width = W * dpr; nameCanvas.height = H * dpr;
   nameCanvas.style.width = W + 'px'; nameCanvas.style.height = H + 'px';
@@ -151,7 +152,7 @@ let htDots = [], htCtx = null, htW = 0, htH = 0, htP = 0, htStep = 5;
 function buildHalftone() {
   const box = ht.getBoundingClientRect();
   if (!box.width) return;
-  const dpr = Math.min(devicePixelRatio || 1, 2);
+  const dpr = Math.min(devicePixelRatio || 1, isDesktop ? 2 : 1.5);
   htW = box.width; htH = box.height;
   ht.width = htW * dpr; ht.height = htH * dpr;
   htCtx = ht.getContext('2d'); htCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -161,7 +162,7 @@ function buildHalftone() {
   o.drawImage(photo, 0, 0, off.width, off.height);
   let d;
   try { d = o.getImageData(0, 0, off.width, off.height).data; } catch (e) { document.documentElement.classList.add('no-canvas'); return; }
-  const step = htStep = htW < 380 ? 3.6 : htW < 480 ? 4 : 4.4;
+  const step = htStep = htW < 480 ? 4.6 : 4.4;
   htDots = [];
   const cx = htW * .5, cy = htH * .32, maxD = Math.hypot(htW, htH);
   for (let y = step / 2; y < htH; y += step) {
@@ -246,6 +247,11 @@ function heroIntro() {
    6. Túnel de projetos (desktop) / lista (celular)
    --------------------------------------------------------- */
 const projs = $$('.proj');
+// celular: mostra só a imagem (bem mais leve); computador: carrega o site ao vivo
+if (isDesktop) $$('.frame iframe[data-src]').forEach((f) => {
+  f.src = f.dataset.src;
+  f.addEventListener('load', () => f.parentElement.classList.add('loaded'), { once: true });
+});
 function fitFrames() {
   $$('.frame').forEach((f) => f.style.setProperty('--s', f.clientWidth / 1440));
 }
@@ -444,8 +450,8 @@ let lenis = null;
 
 // rolagem suave (Lenis) ligada ao ScrollTrigger
 function initSmooth() {
-  if (!window.Lenis || !hasGSAP || reduce) return;
-  lenis = window.lenis = new Lenis({ lerp: .1, wheelMultiplier: 1 });
+  if (!window.Lenis || !hasGSAP || reduce || !isDesktop) return;
+  lenis = new Lenis({ lerp: .1, wheelMultiplier: 1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add((t) => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -617,8 +623,10 @@ function start() {
     if (t) { if (lenis) lenis.scrollTo(t, { immediate: true }); else scrollTo({ top: t.getBoundingClientRect().top + scrollY, behavior: 'instant' }); }
   }
 }
-let rT;
+let rT, lastW = innerWidth;
 addEventListener('resize', () => {
+  if (innerWidth === lastW) return; // no celular a barra de endereço muda só a altura
+  lastW = innerWidth;
   clearTimeout(rT);
   rT = setTimeout(() => { fitText($('.foot-name')); initName(); initHalftone(false); fitFrames(); if (hasGSAP) ScrollTrigger.refresh(); if (lenis) lenis.resize(); }, 200);
 });

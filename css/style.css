@@ -336,3 +336,15 @@ html.lenis body{height:auto}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0%;animation:shotPan 16s cubic-bezier(.45,0,.55,1) 1.5s infinite alternate}
 .proj-media:hover .shot img{animation-play-state:paused}
 @keyframes shotPan{0%,12%{object-position:50% 0%}88%,100%{object-position:50% 100%}}
+
+/* prévias: imagem no celular, site ao vivo no computador */
+.frame .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:1;transition:opacity .6s}
+.frame.loaded .poster{opacity:0}
+.frame iframe:not([src]){display:none}
+/* celular: sem barra fixa no topo e efeitos mais leves */
+@media (max-width:1000px){
+  .nav{display:none}
+  .hero{padding-top:40px}
+  .proj-media{box-shadow:none}
+  body::before{display:none}
+}
