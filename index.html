@@ -3,337 +3,242 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Everton Dias — Portfólio</title>
-  <meta name="description" content="Portfólio de Everton Dias, desenvolvedor full-stack em formação. HTML, CSS, JavaScript, Python, Node.js e SQL.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230d0d0e%27/%3E%3Cpath d=%27M14 14h10l8 24 8-24h10L37 50H27z%27 fill=%27%2300c2ff%27/%3E%3C/svg%3E">
-  <meta name="theme-color" content="#0d0d0e">
+  <title>Everton Dias — Desenvolvedor Full-Stack</title>
+  <meta name="description" content="Everton Dias, desenvolvedor full-stack em formação (ADS · UNIT). Sócio da agência Cliquei. Projetos no ar: Nexora e Fácil Locadora.">
+  <meta name="theme-color" content="#06080d">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2307080c'/%3E%3Ccircle cx='20' cy='32' r='6' fill='%2300c2ff'/%3E%3Ccircle cx='36' cy='32' r='6' fill='%2300c2ff' opacity='.6'/%3E%3Ccircle cx='50' cy='32' r='4' fill='%2300c2ff' opacity='.3'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=5">
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body data-mode="recrutador">
 
-<!-- ================= CAMADAS DE ANIMAÇÃO ================= -->
-<div class="loader" aria-hidden="true">
-  <div class="ld-panel ld-top"></div>
-  <div class="ld-panel ld-bot"></div>
-  <div class="ld-inner">
-    <span class="ld-mark">V</span>
-    <span class="ld-name">EVERTON DIAS</span>
-    <span class="ld-count">000</span>
-  </div>
-  <div class="ld-bar"><i></i></div>
-</div>
-<div class="curtain" aria-hidden="true"><span class="curtain-label"></span></div>
-<div class="progress" aria-hidden="true"></div>
-<div class="grain" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- ================= NAV ================= -->
-<header class="nav">
-  <a href="#topo" class="logo"><span class="logo-mark">V</span>EVERTON</a>
-  <nav class="nav-links">
-    <a href="#projetos" data-sec="projetos">Projetos</a>
-    <a href="#sobre" data-sec="sobre">Sobre</a>
-    <a href="#trajetoria" data-sec="trajetoria">Trajetória</a>
-    <a href="#contato" data-sec="contato">Contato</a>
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#topo" class="logo" aria-label="Everton Dias, início"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>everton.dias</a>
+  <nav aria-label="Seções">
+    <ul class="nav-links">
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#trajetoria">Trajetória</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
   </nav>
-  <a href="#contato" class="nav-cta">Vamos conversar <span>↗</span></a>
+  <a href="#contato" class="pill">Fale comigo <span aria-hidden="true">→</span></a>
 </header>
 
-<main>
+<main id="conteudo">
 
-<!-- ================= HERO ================= -->
-<section class="hero" id="topo">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-top">
-    <p class="kicker red">Portfólio 2026<br><span class="muted">Front-end · Back-end · Banco de dados</span></p>
-    <p class="kicker"><span class="dot"></span> Aberto a estágio e oportunidades</p>
+<!-- ============ HERO ============ -->
+<section class="hero" id="topo" aria-labelledby="hero-title">
+  <div class="hero-meta mono">
+    <span>[ portfólio · 2026 ]</span>
+    <span class="status"><i aria-hidden="true"></i> disponível para estágio e freelas</span>
   </div>
 
-  <h1 class="hero-word" aria-hidden="true">PORTFÓLIO</h1>
+  <h1 id="hero-title" class="hero-name">
+    <span class="sr-only">Everton Dias, desenvolvedor full-stack</span>
+    <span class="name-fallback" aria-hidden="true">EVERTON</span>
+    <canvas id="nameCanvas" aria-hidden="true"></canvas>
+  </h1>
 
-  <div class="hero-photo">
-    <img src="foto.png" alt="Foto de Everton Dias" onerror="this.remove()">
-    <div class="photo-fallback" aria-hidden="true">
-      <svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMax meet">
-        <defs>
-          <linearGradient id="sk" x1="0" x2="1"><stop offset="0" stop-color="#06405e"/><stop offset=".35" stop-color="#1d1d20"/><stop offset="1" stop-color="#0f0f11"/></linearGradient>
-        </defs>
-        <g fill="url(#sk)">
-          <ellipse cx="200" cy="130" rx="78" ry="94"/>
-          <rect x="165" y="200" width="70" height="60" rx="20"/>
-          <path d="M40 420 C50 300 110 255 200 250 C290 255 350 300 360 420 Z"/>
-        </g>
-      </svg>
+  <figure class="portrait">
+    <canvas id="halftone" aria-hidden="true"></canvas>
+    <img src="assets/foto.png" alt="Retrato de Everton Dias de moletom preto" id="photo" width="900" height="1026">
+    <figcaption class="mono">fig. 01 — everton, aracaju/se</figcaption>
+  </figure>
+
+  <div class="hero-copy">
+    <div class="mode" role="group" aria-label="Quem está visitando?">
+      <button type="button" class="mode-btn is-on" data-mode="recrutador" aria-pressed="true">Sou recrutador</button>
+      <button type="button" class="mode-btn" data-mode="cliente" aria-pressed="false">Sou cliente</button>
+      <span class="mode-thumb" aria-hidden="true"></span>
+    </div>
+    <p class="lead" data-for="recrutador">Desenvolvedor <strong>full-stack em formação</strong> no 3º período de ADS na UNIT. Já tenho <strong>2 produtos no ar</strong> com usuários reais, do banco de dados ao deploy.</p>
+    <p class="lead" data-for="cliente" hidden>Faço <strong>sites e sistemas sob medida</strong> para pequenos negócios: agendamento, vitrine, reservas e painel de gestão. Rápido, bonito e publicado.</p>
+    <div class="ctas">
+      <a class="btn" data-for="recrutador" href="https://www.linkedin.com/in/evertondiass/" target="_blank" rel="noopener">Ver LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="btn" data-for="cliente" hidden href="https://wa.me/5579988386640?text=Ol%C3%A1%20Everton!%20Vi%20seu%20portf%C3%B3lio%20e%20quero%20um%20or%C3%A7amento." target="_blank" rel="noopener">Pedir orçamento no WhatsApp <span aria-hidden="true">↗</span></a>
+      <a class="btn ghost" href="#projetos">Ver projetos <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 
-  <div class="hero-left reveal">
-    <p class="script">Olá, eu sou</p>
-    <h2 class="hero-name">EVERTON<span class="red">.</span></h2>
-    <p class="role">Desenvolvedor Full-Stack<br>em formação</p>
-    <p class="hero-text">Estudante de Análise e Desenvolvimento de Sistemas na UNIT. Construo aplicações web do front ao back-end, com JavaScript, Node.js, Python e SQL.</p>
-    <a href="#projetos" class="btn">Ver projetos <span>→</span></a>
-    <p class="tiny muted">◎ Sergipe, Brasil · aberto a remoto</p>
-  </div>
+  <div class="scroll-cue mono" aria-hidden="true"><span>role para mergulhar</span><i></i></div>
+</section>
 
-  <div class="hero-stats reveal">
-    <p class="stats-lead"><span class="ring">↻</span> Aprendendo todo dia,<br>entregando código real.</p>
-    <div class="stat"><b data-count="3">0</b><span>projetos<br>publicados</span></div>
-    <div class="stat"><b data-count="6">0</b><span>tecnologias<br>no dia a dia</span></div>
-    <div class="stat"><b data-count="3" data-suffix="º">0</b><span>período de<br>ADS na UNIT</span></div>
-  </div>
-
-  <div class="hero-bottom">
-    <span class="scroll-hint"><i></i> Role para explorar</span>
-    <span class="muted tiny">Everton Dias · 2026</span>
+<!-- ============ AGORA ============ -->
+<section class="now" aria-label="Agora">
+  <div class="now-track">
+    <div class="now-group">
+      <span class="mono">◉ Aracaju agora <b id="clock">--:--</b></span>
+      <span>Construindo a <b>Nexora</b></span>
+      <span class="mono">ADS · UNIT · 3º período</span>
+      <span>Aberto a <b>estágio</b></span>
+      <span class="mono">HTML · CSS · JS · Python · Node.js · SQL</span>
+      <span>Respondo em até <b>24h</b></span>
+    </div>
   </div>
 </section>
 
-<!-- ================= FAIXA ================= -->
-<div class="marquee" aria-hidden="true">
-  <div class="mq-track">
-    <span>Desenvolvedor Full-Stack</span><i>✦</i><span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Node.js</span><i>✦</i><span>SQL</span><i>✦</i>
-    <span>Desenvolvedor Full-Stack</span><i>✦</i><span>HTML</span><i>✦</i><span>CSS</span><i>✦</i><span>JavaScript</span><i>✦</i><span>Python</span><i>✦</i><span>Node.js</span><i>✦</i><span>SQL</span><i>✦</i>
-  </div>
-</div>
-
-<!-- ================= PROJETOS ================= -->
-<section class="section" id="projetos">
-  <p class="kicker muted">01 — Projetos selecionados</p>
-  <div class="sec-head">
-    <h2 class="title-line">DO CÓDIGO PARA O MUNDO<span class="red">.</span></h2>
-    <a href="https://github.com/evertonkauandias-eng" target="_blank" rel="noopener" class="link-arrow">Ver GitHub →</a>
+<!-- ============ TÚNEL DE PROJETOS ============ -->
+<section class="tunnel" id="projetos" aria-labelledby="proj-title">
+  <div class="tunnel-head">
+    <p class="kicker mono">01 / projetos</p>
+    <h2 id="proj-title" class="title">Do código<br>pro mundo<span class="dot">.</span></h2>
+    <p class="hint mono" aria-hidden="true">continue rolando ↓ a câmera atravessa o túnel</p>
   </div>
 
-  <div class="filters">
-    <div class="tabs" role="tablist">
-      <button class="tab active" data-filter="todos">Todos</button>
-      <button class="tab" data-filter="sistemas">Sistemas</button>
-      <button class="tab" data-filter="saas">SaaS</button>
-      <button class="tab" data-filter="sites">Sites</button>
-    </div>
-    <label class="search">⌕ <input type="search" id="search" placeholder="Buscar projeto ou tecnologia"></label>
-  </div>
+  <div class="stage" id="stage">
+    <div class="space" id="space">
+      <!-- fragmentos decorativos nas paredes -->
+      <div class="frags" id="frags" aria-hidden="true"></div>
 
-  <div class="cards">
-    <!-- Card 1: FarmaEstoque -->
-    <a class="card reveal" href="https://github.com/evertonkauandias-eng/farmaestoque" target="_blank" rel="noopener" data-cat="sistemas" data-name="farmaestoque farmacia estoque medicamentos sistema javascript node sql">
-      <div class="mock mock-green">
-        <div>
-          <small>Sistema · Farmácia</small>
-          <p class="serif">Estoque sob<br>controle.</p>
-          <small class="muted">Medicamentos, validade<br>e reposição num só lugar.</small>
-          <span class="pill">Ver no GitHub</span>
+      <article class="proj" data-z="0">
+        <div class="proj-media live">
+          <div class="bar"><i></i><i></i><i></i><span>nexora.siteofc.workers.dev</span><em>● ao vivo</em></div>
+          <div class="frame"><iframe width="1440" height="900" src="https://nexora.siteofc.workers.dev/" title="Prévia ao vivo da plataforma Nexora" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
         </div>
-        <div class="phone"><i></i><i class="g"></i><i></i><i class="g"></i><i></i></div>
-      </div>
-      <footer><b class="num">01</b><div><h3>FarmaEstoque</h3><p>Controle de estoque · 2026</p></div><span>↗</span></footer>
-    </a>
+        <div class="proj-info">
+          <span class="num mono">01</span>
+          <h3>Nexora</h3>
+          <p>SaaS de agendamento multiempresa: o cliente marca sozinho 24h por link ou QR code, com lembretes, caixa, equipe, Pix e relatórios.</p>
+          <ul class="tags mono"><li>Next.js</li><li>TypeScript</li><li>Prisma</li><li>Cloudflare</li></ul>
+          <a class="link" href="https://nexora.siteofc.workers.dev/" target="_blank" rel="noopener">Abrir a Nexora <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-    <!-- Card 2: Nexora (prévia ao vivo) -->
-    <a class="card reveal" href="https://nexora.siteofc.workers.dev/" target="_blank" rel="noopener" data-cat="saas" data-name="nexora saas agendamento agenda barbearia salao next.js typescript prisma cloudflare">
-      <div class="mock mock-live">
-        <div class="live-bar"><i></i><i></i><i></i><span>nexora.siteofc.workers.dev</span><em>● ao vivo</em></div>
-        <div class="live-frame"><iframe width="1440" height="900" src="https://nexora.siteofc.workers.dev/" title="Prévia da plataforma Nexora" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
-      </div>
-      <footer><b class="num">02</b><div><h3>Nexora</h3><p>Plataforma de agendamento (SaaS) · 2026</p></div><span>↗</span></footer>
-    </a>
+      <article class="proj" data-z="1">
+        <div class="proj-media live">
+          <div class="bar"><i></i><i></i><i></i><span>aluguenafacil.com.br</span><em>● ao vivo</em></div>
+          <div class="frame"><iframe width="1440" height="900" src="https://aluguenafacil.com.br/" title="Prévia ao vivo do site Fácil Locadora" loading="lazy" tabindex="-1" scrolling="no"></iframe></div>
+        </div>
+        <div class="proj-info">
+          <span class="num mono">02</span>
+          <h3>Fácil Locadora</h3>
+          <p>Site de uma locadora de veículos em Aracaju: vitrine da frota, tarifas, reservas pelo WhatsApp e painel do dono.</p>
+          <ul class="tags mono"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Cloudflare Workers</li></ul>
+          <a class="link" href="https://aluguenafacil.com.br/" target="_blank" rel="noopener">Abrir o site <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-    <!-- Card 3: Fácil Locadora (prévia ao vivo) -->
-    <a class="card reveal" href="https://aluguenafacil.com.br/" target="_blank" rel="noopener" data-cat="sites" data-name="facil locadora aluguel carros aracaju site html css javascript cloudflare">
-      <div class="mock mock-live">
-        <div class="live-bar"><i></i><i></i><i></i><span>aluguenafacil.com.br</span><em>● ao vivo</em></div>
-        <div class="live-frame"><iframe width="1440" height="900" src="https://aluguenafacil.com.br/" title="Prévia do site Fácil Locadora" loading="lazy" tabindex="-1" aria-hidden="true" scrolling="no"></iframe></div>
-      </div>
-      <footer><b class="num">03</b><div><h3>Fácil Locadora</h3><p>Site de locadora de veículos · 2026</p></div><span>↗</span></footer>
-    </a>
-  </div>
-  <p class="empty muted" hidden>Nenhum projeto encontrado.</p>
+      <article class="proj" data-z="2">
+        <div class="proj-media live">
+          <div class="bar"><i></i><i></i><i></i><span>cliqueidigital.com.br</span><em>● no ar</em></div>
+          <div class="shot"><img src="assets/cliquei.jpg" alt="Página inicial da Cliquei: título “Do clique ao cliente.” e exemplo de site feito pela agência" width="1100" height="2444" loading="lazy"></div>
+        </div>
+        <div class="proj-info">
+          <span class="num mono">03</span>
+          <h3>Cliquei</h3>
+          <p>Sou sócio da Cliquei, agência que cria sites e landing pages que abrem em menos de 1 segundo e gerencia tráfego pago no Meta e no Google Ads.</p>
+          <ul class="tags mono"><li>Sites</li><li>Landing pages</li><li>SEO</li><li>Tráfego pago</li></ul>
+          <a class="link" href="https://cliqueidigital.com.br/" target="_blank" rel="noopener">Conhecer a agência <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
 
-  <!-- Ferramentas -->
-  <div class="tools reveal">
-    <p class="kicker muted">Ferramentas<br><span>As tecnologias do dia a dia</span></p>
-    <div class="tool-row">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="HTML" title="HTML">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="CSS" title="CSS">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="Python" title="Python">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="SQL" title="SQL">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/react/react-original.svg" alt="React" title="React">
-      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="Git" title="Git">
+      <article class="proj proj-you" data-z="3">
+        <div class="you">
+          <span class="num mono">04</span>
+          <h3>O próximo<br>é o seu<span class="dot">.</span></h3>
+          <p>Tem um processo que se repete, um negócio sem site ou uma vaga aberta?</p>
+          <a class="btn" href="#contato">Vamos conversar <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- ================= RASCUNHO -> AO AR ================= -->
-<section class="section split" id="processo">
-  <div class="split-text reveal">
-    <p class="kicker muted">02 — Por trás da tela</p>
-    <h2 class="big">DO RASCUNHO<span class="red">.</span><br><span class="red">AO AR.</span></h2>
-    <p class="muted">Toda tela começa como rascunho e termina como produto funcionando. Arraste a linha vermelha para ver as duas versões lado a lado.</p>
-    <p class="tiny muted">Wireframe · Interface · Back-end · Banco de dados</p>
+<!-- ============ STACK (ANEL) ============ -->
+<section class="stack" id="stack" aria-labelledby="stack-title">
+  <div class="stack-copy">
+    <p class="kicker mono">02 / stack</p>
+    <h2 id="stack-title" class="title">Ferramentas<br>do dia a dia<span class="dot">.</span></h2>
+    <p class="muted">Toque numa tecnologia para ver onde eu uso.</p>
+    <div class="stack-detail" aria-live="polite">
+      <b id="stackName">JavaScript</b>
+      <p id="stackText">A base de tudo: interações, animações e a lógica do front-end dos meus sites.</p>
+    </div>
   </div>
-
-  <div class="compare reveal" id="compare">
-    <!-- Versão final -->
-    <div class="app final">
-      <div class="a-side"><b>PAINEL</b><i class="act"></i><i></i><i></i><i></i></div>
-      <div class="a-chat">
-        <div class="a-head"><span class="av"></span> Assistente <small>● online</small></div>
-        <div class="bubble">Quantas caixas de dipirona ainda temos?</div>
-        <div class="bubble red-b">Restam 14 caixas. 3 vencem em 30 dias. ⚠️<br>Sugiro repor 40 unidades.</div>
-        <div class="a-input">Digite uma mensagem… <span>➤</span></div>
-      </div>
-      <div class="a-panel">
-        <small>Itens em estoque</small><b>1.248</b>
-        <svg viewBox="0 0 100 30"><polyline points="0,27 12,22 24,24 36,18 48,20 60,12 72,14 84,7 100,3" /></svg>
-        <small>Movimentações</small>
-        <div class="order"><span>Entrada</span><em class="ok">+120</em></div>
-        <div class="order"><span>Saída</span><em class="wait">−36</em></div>
-        <div class="order"><span>Entrada</span><em class="ok">+48</em></div>
-        <div class="toggle-row">Alertas <span class="tg"></span></div>
-      </div>
-    </div>
-    <!-- Wireframe (por cima, recortado) -->
-    <div class="app wire" id="wire">
-      <div class="a-side"><b>RASCUNHO</b><i></i><i></i><i></i><i></i></div>
-      <div class="a-chat">
-        <div class="a-head"><span class="av"></span><i class="ln w40"></i></div>
-        <div class="bubble"><i class="ln w80"></i></div>
-        <div class="bubble right"><i class="ln w90"></i><i class="ln w60"></i></div>
-        <p class="note">resposta do sistema ↗</p>
-        <div class="a-input"><i class="ln w50"></i></div>
-      </div>
-      <div class="a-panel"><i class="ln w50"></i><i class="ln w80 thick"></i><div class="box"></div><i class="ln w40"></i><i class="ln w90"></i><i class="ln w90"></i></div>
-    </div>
-    <div class="handle" id="handle"><span>‹ ›</span></div>
-    <p class="cap left">Arraste para ver o processo</p>
-    <p class="cap right">Produto final</p>
+  <div class="ring-wrap">
+    <div class="ring" id="ring" role="list"></div>
+    <div class="ring-core" aria-hidden="true"><span class="mono">stack</span><b>08</b></div>
   </div>
 </section>
 
-<!-- ================= SOBRE ================= -->
-<section class="section" id="sobre">
-  <p class="kicker muted">03 — Sobre mim</p>
-  <div class="sec-head about-head">
-    <h2 class="big">MAIS QUE CÓDIGO<span class="red">.</span><br>SOLUÇÕES QUE <span class="red">FUNCIONAM.</span></h2>
-    <p class="muted about-intro reveal">Sou o Everton Dias, estudante de Análise e Desenvolvimento de Sistemas na UNIT. Gosto de entender o problema antes de escrever a primeira linha e de ver o projeto rodando de ponta a ponta: interface, servidor e banco de dados.</p>
-  </div>
-
-  <div class="about-grid">
-    <div class="reveal">
-      <h4>Formação &amp; Especialidade</h4>
-      <p class="label red">Formação</p>
-      <div class="edu"><div><b>Análise e Desenvolvimento de Sistemas</b><small>UNIT · Universidade Tiradentes</small></div><span>Cursando · 3º período</span></div>
-      <div class="edu"><div><b>Residência de Software I</b><small>UNIT · Squad 55</small></div><span>2026</span></div>
-      <p class="label red">Tecnologias</p>
-      <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Python</span><span>Node.js</span><span>SQL</span><span>React</span><span>Git</span></div>
-    </div>
-
-    <div class="reveal">
-      <h4>Como eu trabalho</h4>
-      <ol class="steps">
-        <li><b>01</b><div><strong>Entender</strong><span>Descubro o problema real antes de pensar na solução.</span></div></li>
-        <li><b>02</b><div><strong>Desenhar</strong><span>Fluxos e telas em rascunho antes de qualquer código.</span></div></li>
-        <li><b>03</b><div><strong>Construir</strong><span>Front-end, back-end e banco de dados, passo a passo.</span></div></li>
-        <li><b>04</b><div><strong>Testar</strong><span>Verifico se tudo funciona como deveria, de verdade.</span></div></li>
-        <li><b>05</b><div><strong>Publicar</strong><span>Código versionado no GitHub e projeto no ar.</span></div></li>
-      </ol>
-    </div>
-
-    <blockquote class="quote reveal">
-      <span class="q">“</span>
-      <p>Código bom é o que resolve um problema de verdade.</p>
-      <cite>Everton Dias</cite>
-      <small>Desenvolvedor Full-Stack<br>em formação</small>
-    </blockquote>
-  </div>
+<!-- ============ TRAJETÓRIA ============ -->
+<section class="path" id="trajetoria" aria-labelledby="path-title">
+  <p class="kicker mono">03 / trajetória</p>
+  <h2 id="path-title" class="title">Sempre<br>construindo<span class="dot">.</span></h2>
+  <ol class="timeline" id="timeline">
+    <li><span class="when mono">2026</span><div><h3>Nexora</h3><p>Lancei um SaaS de agendamento com Next.js, TypeScript e Prisma, publicado na Cloudflare.</p></div></li>
+    <li><span class="when mono">2026</span><div><h3>Fácil Locadora</h3><p>Primeiro site para cliente real: locadora de veículos em Aracaju, no ar em domínio próprio.</p></div></li>
+    <li><span class="when mono">2026</span><div><h3>Residência de Software I</h3><p>Projeto em equipe na UNIT (Squad 55), com React, Vite e Git.</p></div></li>
+    <li><span class="when mono">2026</span><div><h3>Sócio da Cliquei</h3><p>Agência de criação de sites, landing pages e tráfego pago para negócios locais.</p></div></li>
+    <li><span class="when mono">em curso</span><div><h3>ADS · UNIT</h3><p>Análise e Desenvolvimento de Sistemas, 3º período: lógica, banco de dados, web e engenharia de software.</p></div></li>
+  </ol>
 </section>
 
-<!-- ================= TRAJETÓRIA ================= -->
-<section class="section" id="trajetoria">
-  <p class="kicker muted">04 — Trajetória</p>
-  <div class="sec-head">
-    <h2 class="title-line">SEMPRE APRENDENDO. SEMPRE CONSTRUINDO<span class="red">.</span></h2>
-    <span class="link-arrow muted">Estudos &amp; projetos</span>
-  </div>
-
-  <div class="traj">
-    <div class="acc">
-      <details open class="reveal"><summary><span class="yr">2026</span><div><b>Nexora</b><small>SaaS de agendamento · no ar</small></div><i>+</i></summary>
-        <p>Plataforma multiempresa de agendamento e gestão: o cliente agenda sozinho 24h por link ou QR code, com lembretes automáticos, caixa, equipe, Pix e relatórios. Feita com Next.js, TypeScript e Prisma, publicada na Cloudflare.</p></details>
-      <details class="reveal"><summary><span class="yr">2026</span><div><b>FarmaEstoque</b><small>Projeto pessoal · sistema web</small></div><i>+</i></summary>
-        <p>Sistema para controle de estoque de farmácia: cadastro de medicamentos, entradas e saídas, e acompanhamento de validade.</p></details>
-      <details class="reveal"><summary><span class="yr">2026</span><div><b>Fácil Locadora</b><small>Site para cliente · no ar</small></div><i>+</i></summary>
-        <p>Site completo para uma locadora de veículos em Aracaju: vitrine da frota, simulação de tarifas, reservas e painel administrativo, publicado na Cloudflare.</p></details>
-      <details class="reveal"><summary><span class="yr">Em curso</span><div><b>Análise e Desenvolvimento de Sistemas</b><small>UNIT · 3º período</small></div><i>+</i></summary>
-        <p>Base em lógica de programação, banco de dados, desenvolvimento web e engenharia de software.</p></details>
-    </div>
-
-    <aside class="live reveal">
-      <p class="kicker muted">Projetos no GitHub</p>
-      <h3 class="big sm">NO CÓDIGO<span class="red">.</span><br><span class="red">NO AR.</span></h3>
-      <a href="https://github.com/evertonkauandias-eng/farmaestoque" target="_blank" rel="noopener"><span class="red">●</span><div><b>FarmaEstoque</b><small>Sistema · 2026</small></div>↗</a>
-      <a href="https://nexora.siteofc.workers.dev/" target="_blank" rel="noopener"><span class="red">●</span><div><b>Nexora</b><small>SaaS no ar · 2026</small></div>↗</a>
-      <a href="https://aluguenafacil.com.br/" target="_blank" rel="noopener"><span class="red">●</span><div><b>Fácil Locadora</b><small>Site no ar · 2026</small></div>↗</a>
-      <a href="https://github.com/evertonkauandias-eng" target="_blank" rel="noopener"><span class="red">●</span><div><b>Todos os repositórios</b><small>@evertonkauandias-eng</small></div>↗</a>
-    </aside>
-  </div>
-</section>
-
-<!-- ================= CONTATO ================= -->
-<section class="section contact" id="contato">
-  <div class="contact-grid">
-    <div class="reveal">
-      <p class="kicker muted">05 — Estágio, freelas ou projetos</p>
-      <h2 class="big">VAMOS<br>CONSTRUIR<br>JUNTOS<span class="red">.</span></h2>
-      <p class="muted">Estou aberto a estágio, projetos e boas conversas sobre tecnologia. Me chama em qualquer um dos canais.</p>
-      <a href="https://wa.me/5579988386640" target="_blank" rel="noopener" class="btn ghost"><span class="circ">↗</span> Começar uma conversa</a>
-    </div>
-
-    <ul class="channels reveal">
-      <li><a href="mailto:evertonkauandias@gmail.com"><span class="ic">✉</span><div><small>E-mail</small><b>evertonkauandias@gmail.com</b></div>›</a></li>
-      <li><a href="https://wa.me/5579988386640" target="_blank" rel="noopener"><span class="ic">◔</span><div><small>WhatsApp</small><b>(79) 98838-6640</b></div>›</a></li>
-      <li><a href="https://www.linkedin.com/in/evertondiass/" target="_blank" rel="noopener"><span class="ic">in</span><div><small>LinkedIn</small><b>/in/evertondiass</b></div>›</a></li>
-      <li><a href="https://github.com/evertonkauandias-eng" target="_blank" rel="noopener"><span class="ic">⌥</span><div><small>GitHub</small><b>@evertonkauandias-eng</b></div>›</a></li>
-      <li><a href="https://www.instagram.com/evertonkauan0/" target="_blank" rel="noopener"><span class="ic">◎</span><div><small>Instagram</small><b>@evertonkauan0</b></div>›</a></li>
+<!-- ============ CONTATO ============ -->
+<section class="contact" id="contato" aria-labelledby="contact-title">
+  <div class="contact-copy">
+    <p class="kicker mono">04 / contato</p>
+    <h2 id="contact-title" class="title big">Vamos<br>conversar<span class="dot">?</span></h2>
+    <ul class="channels">
+      <li><a href="https://wa.me/5579988386640?text=Ol%C3%A1%20Everton!%20Vi%20seu%20portf%C3%B3lio." target="_blank" rel="noopener"><span class="mono">whatsapp</span>(79) 98838-6640 <i aria-hidden="true">↗</i></a></li>
+      <li><a href="mailto:evertonkauandias@gmail.com"><span class="mono">e-mail</span>evertonkauandias@gmail.com <i aria-hidden="true">↗</i></a></li>
+      <li><a href="https://www.linkedin.com/in/evertondiass/" target="_blank" rel="noopener"><span class="mono">linkedin</span>/in/evertondiass <i aria-hidden="true">↗</i></a></li>
+      <li><a href="https://github.com/evertonkauandias-eng" target="_blank" rel="noopener"><span class="mono">github</span>@evertonkauandias-eng <i aria-hidden="true">↗</i></a></li>
+      <li><a href="https://www.instagram.com/evertonkauan0/" target="_blank" rel="noopener"><span class="mono">instagram</span>@evertonkauan0 <i aria-hidden="true">↗</i></a></li>
     </ul>
-
   </div>
 
-  <form class="quick-form reveal" id="form">
-    <input type="text" placeholder="Me conta da sua ideia ou vaga" required>
-    <button type="submit" aria-label="Enviar">+</button>
+  <form class="form" id="form" novalidate>
+    <p class="mono form-tag">mensagem.txt</p>
+    <div class="field">
+      <label for="f-nome">Seu nome</label>
+      <input id="f-nome" name="nome" type="text" autocomplete="name" required minlength="2">
+      <span class="err" id="e-nome"></span>
+    </div>
+    <div class="field">
+      <label for="f-email">Seu e-mail</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <span class="err" id="e-email"></span>
+    </div>
+    <div class="field">
+      <label for="f-assunto">Assunto</label>
+      <select id="f-assunto" name="assunto">
+        <option>Vaga de estágio</option>
+        <option>Orçamento de site ou sistema</option>
+        <option>Outro assunto</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="f-msg">Mensagem</label>
+      <textarea id="f-msg" name="msg" rows="4" required minlength="10"></textarea>
+      <span class="err" id="e-msg"></span>
+    </div>
+    <button class="btn full" type="submit">Abrir no meu e-mail <span aria-hidden="true">→</span></button>
+    <p class="form-note muted" id="formNote">O botão abre seu aplicativo de e-mail com a mensagem pronta. Nada é enviado sem você confirmar.</p>
   </form>
-  <p class="form-msg red tiny" hidden>Abrindo seu e-mail para enviar a mensagem…</p>
 </section>
 
 </main>
 
-<a href="#topo" class="to-top" aria-label="Voltar ao topo">↑</a>
-
-<div class="foot-big" aria-hidden="true">EVERTON DIAS</div>
-
+<!-- ============ RODAPÉ ============ -->
 <footer class="foot">
-  <b class="logo-foot">EVERTON DIAS</b>
-  <small class="muted">© 2026 Everton Dias · Todos os direitos reservados</small>
-  <div class="socials">
-    <a href="https://github.com/evertonkauandias-eng" target="_blank" rel="noopener" aria-label="GitHub">⌥</a>
-    <a href="https://www.linkedin.com/in/evertondiass/" target="_blank" rel="noopener" aria-label="LinkedIn">in</a>
-    <a href="https://www.instagram.com/evertonkauan0/" target="_blank" rel="noopener" aria-label="Instagram">◎</a>
-    <a href="mailto:evertonkauandias@gmail.com" aria-label="E-mail">✉</a>
-    <a href="#topo" aria-label="Voltar ao topo">↑</a>
+  <p class="foot-name" id="footName" aria-hidden="true">EVERTON DIAS</p>
+  <div class="foot-row mono">
+    <span>© 2026 Everton Dias</span>
+    <a href="#topo">voltar ao topo ↑</a>
   </div>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=6"></script>
+<script src="js/main.js?v=5"></script>
 </body>
 </html>
